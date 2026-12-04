@@ -1,5 +1,5 @@
 [versions]
-ultimanexus-gradle-plugins = "1.0.0"
+ultimanexus-gradle-plugins = "0.9.0"
 
 [plugins]
 ultimanexus-feature-publish = { id = "dev.daymor.ultimanexus.jvm.gradle.feature.publish", version.ref = "ultimanexus-gradle-plugins" }

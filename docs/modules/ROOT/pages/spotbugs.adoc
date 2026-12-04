@@ -29,7 +29,7 @@ It narrows the scope of specific bug patterns to avoid false positives caused by
 </Match>
 ----
 
-All files under any `generated` directory are excluded.
+All files under any `generated` or `generated-sources` directory are excluded.
 This covers annotation processor output, MapStruct mappers, and other code generation tools.
 
 === JMH Generated Code
@@ -43,6 +43,44 @@ This covers annotation processor output, MapStruct mappers, and other code gener
 
 JMH (Java Microbenchmark Harness) generates harness classes in `*.jmh_generated` packages.
 These classes inherit from benchmark classes and trigger spurious warnings.
+
+=== jOOQ Generated Schema Code
+
+[source,xml]
+----
+<Match>
+    <Package name="~.*\.jooq\.(tables|routines|udt|enums|sequences)(\..*)?"/>
+</Match>
+<Match>
+    <Class name="~.*\.jooq\.(DefaultCatalog|DefaultSchema|Keys|Indexes|Tables|Sequences|Routines)(\$.*)?"/>
+</Match>
+----
+
+jOOQ code generation emits these sub-packages and root classes under the configured base package.
+The match is anchored on them instead of the bare `.jooq` package, so hand-written classes in a package named `jooq` are still analysed.
+The generated schema class named after the database schema (for example `Public`) is not listed, because its name is not fixed.
+
+=== DSL-JSON Generated Converters
+
+[source,xml]
+----
+<Match>
+    <Class name="~.*_DslJsonConverter(\$.*)?"/>
+</Match>
+----
+
+The DSL-JSON annotation processor emits one `_<Type>_DslJsonConverter` class per `@CompiledJson` type.
+
+=== Generated CRUD Classes
+
+Generated `\{Entity}OutputPort` adapters, `\{Entity}Model` DTOs and `\{Entity}FT` / `\{Entity}IT` test suites are matched by class-name suffix, each for exactly one bug pattern:
+`NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE` for `*OutputPort`, `RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT` for `*Model` and `DLS_DEAD_LOCAL_STORE` for `*FT` and `*IT`.
+SpotBugs cannot recognise these classes as generated (`@Generated` has source retention), so the match is name based:
+a hand-written class with one of these suffixes also loses that one pattern and keeps every other check.
+
+=== Test Classes
+
+`RV_RETURN_VALUE_IGNORED_INFERRED` is ignored in classes named `*Test`, where `assertThatThrownBy(() -> call())` discards a result on purpose.
 
 === Module Descriptors
 

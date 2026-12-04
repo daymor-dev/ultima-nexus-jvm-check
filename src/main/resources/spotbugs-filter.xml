@@ -10,10 +10,26 @@
     <Match>
         <Source name="~.*[\\/]generated[\\/].*"/>
     </Match>
+    <Match>
+        <Source name="~.*[\\/]generated-sources[\\/].*"/>
+    </Match>
 
     <!-- JMH generated benchmark harness code -->
     <Match>
         <Package name="~.*\.jmh_generated"/>
+    </Match>
+
+    <!-- jOOQ generated schema code (sub-packages and root classes only, not the bare .jooq package) -->
+    <Match>
+        <Package name="~.*\.jooq\.(tables|routines|udt|enums|sequences)(\..*)?"/>
+    </Match>
+    <Match>
+        <Class name="~.*\.jooq\.(DefaultCatalog|DefaultSchema|Keys|Indexes|Tables|Sequences|Routines)(\$.*)?"/>
+    </Match>
+
+    <!-- DSL-JSON generated converters -->
+    <Match>
+        <Class name="~.*_DslJsonConverter(\$.*)?"/>
     </Match>
 
     <!-- module-info.java -->
@@ -47,13 +63,7 @@
         <Annotation name="jakarta.persistence.Entity"/>
     </Match>
 
-    <!--
-        JPA Entities: collection relationships require mutable fields (Set, List).
-        Exemption for nested classes of entities (e.g. Lombok-generated $Builder)
-        lives in per-project generated filter files emitted by the Ultima Nexus
-        annotation processors under META-INF/spotbugs-filters/, merged with this
-        base filter by the ultima-nexus-jvm-gradle-plugins SpotBugs convention plugin.
-    -->
+    <!-- JPA Entities: collection relationships require mutable fields -->
     <Match>
         <Or>
             <Bug pattern="EI_EXPOSE_REP"/>
@@ -75,6 +85,28 @@
             <Annotation name="org.springframework.web.bind.annotation.RestController"/>
             <Annotation name="org.springframework.stereotype.Controller"/>
         </Or>
+    </Match>
+
+    <!-- Generated CRUD artefacts, matched by class-name suffix and one bug pattern each -->
+    <Match>
+        <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
+        <Class name="~.*OutputPort"/>
+    </Match>
+    <Match>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
+        <Class name="~.*Model"/>
+    </Match>
+    <Match>
+        <Bug pattern="DLS_DEAD_LOCAL_STORE"/>
+        <Or>
+            <Class name="~.*FT"/>
+            <Class name="~.*IT"/>
+        </Or>
+    </Match>
+    <!-- Discarded result of a call asserted to throw, in test classes -->
+    <Match>
+        <Bug pattern="RV_RETURN_VALUE_IGNORED_INFERRED"/>
+        <Class name="~.*Test(\$.*)?"/>
     </Match>
 
 </FindBugsFilter>

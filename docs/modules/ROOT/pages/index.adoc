@@ -52,7 +52,7 @@ All files are located at the root of the JAR classpath (`src/main/resources/`), 
 <dependency>
     <groupId>dev.daymor.ultima-nexus.jvm</groupId>
     <artifactId>ultima-nexus-jvm-check</artifactId>
-    <version>1.0.0</version>
+    <version>0.9.0</version>
 </dependency>
 ----
 
@@ -66,7 +66,7 @@ If you use the xref:ultima-nexus-jvm-gradle-plugins::index.adoc[Ultima Nexus Gra
 ----
 // settings.gradle.kts
 plugins {
-    id("dev.daymor.ultimanexus.jvm.gradle.bundle.ultima-nexus-jvm-settings") version "1.0.0"
+    id("dev.daymor.ultimanexus.jvm.gradle.bundle.ultima-nexus-jvm-settings") version "0.9.0"
 }
 ----
 
@@ -88,7 +88,7 @@ Add the artifact to your build classpath and point each tool to its configuratio
 [source,kotlin]
 ----
 dependencies {
-    checkstyle("dev.daymor.ultima-nexus.jvm:ultima-nexus-jvm-check:1.0.0")
+    checkstyle("dev.daymor.ultima-nexus.jvm:ultima-nexus-jvm-check:0.9.0")
 }
 
 checkstyle {
@@ -110,7 +110,7 @@ checkstyle {
         <dependency>
             <groupId>dev.daymor.ultima-nexus.jvm</groupId>
             <artifactId>ultima-nexus-jvm-check</artifactId>
-            <version>1.0.0</version>
+            <version>0.9.0</version>
         </dependency>
     </dependencies>
     <configuration>

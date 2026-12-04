@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<!-- Default file suppressions: JMH benchmarks in performanceTest. -->
+<suppressions>
+    <suppress files="[\\/]performanceTest[\\/]" checks="MagicNumber"/>
+    <suppress files="[\\/]performanceTest[\\/]" checks="ConstantName"/>
+</suppressions>

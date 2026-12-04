@@ -15,6 +15,11 @@ image:https://github.com/daymor-dev/ultima-nexus-jvm-check/actions/workflows/git
 
 image:https://github.com/codespaces/badge.svg[link="https://codespaces.new/daymor-dev/ultima-nexus-jvm-check?quickstart=1", alt="Open in GitHub Codespaces"]
 
+[NOTE]
+====
+Version 0.9.0. Development is paused for now; the future direction will be announced here.
+====
+
 Zero-tolerance quality check configuration for Java projects. Plug and play.
 
 == Overview
@@ -49,7 +54,7 @@ To use a specific version instead of the plugin's built-in fallback, add to your
 [source,toml]
 ----
 [versions]
-ultima-nexus-jvm-check = "1.2.0"
+ultima-nexus-jvm-check = "0.9.0"
 
 [libraries]
 ultima-nexus-jvm-check = { module = "dev.daymor.ultima-nexus.jvm:ultima-nexus-jvm-check", version.ref = "ultima-nexus-jvm-check" }
@@ -79,7 +84,7 @@ repositories {
     mavenCentral()
 }
 
-val checkVersion = "1.0.0"
+val checkVersion = "0.9.0"
 
 // Create configuration to resolve the check artifact
 val checkArtifact: Configuration by configurations.creating {
@@ -162,7 +167,7 @@ val checkArtifact: Configuration by configurations.creating {
 }
 
 dependencies {
-    checkArtifact("dev.daymor.ultima-nexus.jvm:ultima-nexus-jvm-check:1.0.0")
+    checkArtifact("dev.daymor.ultima-nexus.jvm:ultima-nexus-jvm-check:0.9.0")
 }
 
 val checkJarFile: File by lazy {
@@ -182,7 +187,7 @@ checkstyle {
 [source,xml]
 ----
 <properties>
-    <ultima-check.version>1.0.0</ultima-check.version>
+    <ultima-check.version>0.9.0</ultima-check.version>
 </properties>
 
 <build>

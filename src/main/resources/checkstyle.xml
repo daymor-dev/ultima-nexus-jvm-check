@@ -13,6 +13,7 @@
                   value="${checkstyle.file.suppressions}"/>
         <property name="optional" value="true"/>
     </module>
+    <module name="SuppressWarningsFilter"/>
     <module name="BeforeExecutionExclusionFileFilter">
         <property name="fileNamePattern" value="module\-info\.java$"/>
     </module>
@@ -60,6 +61,7 @@
                       value="${checkstyle.suppressions}"/>
             <property name="optional" value="true"/>
         </module>
+        <module name="SuppressWarningsHolder"/>
 
         <!--COMMON CHECK-->
 
@@ -110,6 +112,14 @@
             <property name="query"
                       value="//CLASS_DEF[//ANNOTATION/IDENT
                       [@text='SpringBootApplication']]"/>
+        </module>
+
+        <!--RECORD OF A PERSISTED ENTITY: COMPONENT LIMIT SUPPRESSION-->
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="RecordComponentNumber"/>
+            <property name="query"
+                      value="//RECORD_DEF[MODIFIERS/ANNOTATION/IDENT
+                      [@text='GenerateStack' or @text='GenerateEntity']]"/>
         </module>
 
         <!--LOMBOK SUPPRESSION-->
@@ -227,6 +237,7 @@
                       org.springframework.web.reactive.function.server.RequestPredicates.*,
                       org.springframework.web.reactive.function.server.RouterFunctions.*,
                       org.springframework.test.web.servlet.setup.MockMvcBuilders.*,
+                      org.awaitility.Awaitility.*,
                       com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*"/>
         </module>
         <module name="CustomImportOrder">
@@ -328,6 +339,13 @@
                       INTERFACE_DEF,ENUM_DEF,STATIC_INIT,
                       INSTANCE_INIT,METHOD_DEF,CTOR_DEF,VARIABLE_DEF,
                       RECORD_DEF,COMPACT_CTOR_DEF"/>
+        </module>
+        <!-- The Eclipse formatter omits this space after a multi-line annotated record component. -->
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="GenericWhitespace|WhitespaceAround"/>
+            <property name="query"
+                      value="//RECORD_DEF/OBJBLOCK/LCURLY
+                             | //RECORD_DEF/IMPLEMENTS_CLAUSE//GENERIC_END"/>
         </module>
         <module name="GenericWhitespace"/>
         <module name="MethodParamPad"/>
@@ -471,9 +489,6 @@
 
         <module name="AvoidDoubleBraceInitialization"/>
         <module name="AvoidInlineConditionals">
-            <property name="severity" value="warning"/>
-        </module>
-        <module name="AvoidNoArgumentSuperConstructorCall">
             <property name="severity" value="warning"/>
         </module>
         <module name="CovariantEquals"/>
